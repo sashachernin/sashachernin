@@ -100,8 +100,8 @@ section {
 kbd { font: 700 12px Nunito, sans-serif; background: #ffffff55; padding: 1px 5px; border-radius: 4px; }
 .pane { position: relative; min-width: 0; overflow: hidden; }
 .pane > textarea, #editor { width: 100%; height: 100%; }
+.pane > textarea:not([hidden]) { display: block; }
 .pane > textarea {
-    display: block;
     resize: none;
     border: 0;
     outline: 0;

@@ -258,7 +258,8 @@ function loadEditor() {
                 editor.setPosition(editor.getModel().getPositionAt(source.selectionStart));
                 editor.focus();
             } else position(1, 1);
-            source.hidden = true;
+            // Once Monaco takes over, only the editor used by Run should be editable.
+            source.remove();
         });
     };
     document.head.append(loader);
