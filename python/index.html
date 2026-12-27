@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Python playground · Sasha Chernin</title>
+    <link rel="icon" href="../sc.ico">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Halant:wght@600&family=Nunito:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="playground.js"></script>
+</head>
+<body>
+    <header>
+        <a href="../" class="home">
+            <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            sasha chernin
+        </a>
+        <span class="divider">/</span>
+        <h1>Python playground</h1>
+        <button id="download" title="Download main.py" aria-label="Download main.py">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+            <span>Download</span>
+        </button>
+        <button id="theme" aria-label="Toggle theme" title="Toggle theme">
+            <svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+    </header>
+    <main>
+        <section aria-label="Python editor">
+            <div class="toolbar">
+                <svg class="python" viewBox="0 0 32 32" aria-hidden="true">
+                    <path fill="#3577aa" d="M15 1Q8 1 8 5v3h8v1H5Q1 9 1 16t5 7h1v-4q0-4 5-4h8q4 0 4-4V5q0-4-9-4Z"/>
+                    <path fill="#ffcf3c" d="M17 31q7 0 7-4v-3h-8v-1h11q4 0 4-7t-5-7h-1v4q0 4-5 4h-8q-4 0-4 4v6q0 4 9 4Z"/>
+                    <g fill="white"><circle cx="12" cy="5" r="1.4"/><circle cx="20" cy="27" r="1.4"/></g>
+                </svg>
+                <strong>main.py</strong>
+                <span id="save"></span>
+                <button id="run" type="button">
+                    <svg viewBox="0 0 16 16"><path class="play" d="M3 2Q3 1 4 1.5l10 6q1 .5 0 1l-10 6Q3 15 3 14Z"/><rect class="stop" x="2" y="2" width="12" height="12" rx="2"/></svg>
+                    <span>Run</span><kbd>Ctrl ↵</kbd>
+                </button>
+            </div>
+            <div class="pane">
+                <textarea id="source" aria-label="Python code" autocapitalize="off" autocomplete="off" spellcheck="false" autocorrect="off"></textarea>
+                <div id="editor" hidden></div>
+            </div>
+            <footer>
+                <span id="runtime" role="status">Loading Python…</span>
+                <span id="position"></span>
+            </footer>
+        </section>
+        <section aria-label="Console">
+            <div class="toolbar console">
+                <button id="output-tab" aria-pressed="true" aria-controls="output-pane">
+                    <svg viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7"/></svg>Output
+                </button>
+                <button id="input-tab" aria-pressed="false" aria-controls="input-pane">Input</button>
+                <button id="clear" title="Clear output" aria-label="Clear output">
+                    <svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7"/></svg>
+                </button>
+            </div>
+            <div id="output-pane" class="pane">
+                <div id="empty">
+                    <svg viewBox="0 0 88 68" aria-hidden="true">
+                        <rect x="15" y="13" width="58" height="43" rx="7" fill="var(--tint)" stroke="none" transform="rotate(7 44 34)"/>
+                        <rect x="15" y="11" width="58" height="43" rx="7" fill="var(--surface)"/>
+                        <path d="M15 22h58M22 17h.3m4 0h.3m4 0h.3M27 31l7 6-7 6m12 0h11M6 25l-4-2m7-5-4-5m74 31 6 2m-9 4 4 5"/>
+                    </svg>
+                    <span>Run your code to see output here.</span>
+                </div>
+                <pre id="output" aria-label="Program output"></pre>
+            </div>
+            <div id="input-pane" class="pane" hidden>
+                <label for="stdin">Enter one line per <code>input()</code> call before running.</label>
+                <textarea id="stdin" spellcheck="false" placeholder="Type input here…"></textarea>
+            </div>
+            <footer>
+                <span id="result" role="status">Waiting to run</span>
+                <span id="duration"></span>
+            </footer>
+        </section>
+    </main>
+</body>
+</html>
